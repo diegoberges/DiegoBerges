@@ -1,6 +1,6 @@
 ---
 name: Diego Berges
-description: Portfolio personal de un desarrollador web sénior: un expediente limpio en blanco y grises.
+description: Portfolio personal de un desarrollador web sénior: un expediente limpio en blanco y grises, con un único acento cobalto.
 colors:
   paper: "#ffffff"
   ink: "#000000"
@@ -11,6 +11,8 @@ colors:
   slate-faint: "#99a1af"
   mist-border: "#e5e7eb"
   mist: "#f3f4f6"
+  accent: "#2347b5"
+  accent-soft: "#dfe6f8"
 typography:
   display:
     fontFamily: "Onest Variable, sans-serif"
@@ -85,13 +87,13 @@ components:
 
 The site reads like a well-typeset CV on a white page. The content is the design: name, bio and career history, laid out with order and no ornament. Hierarchy comes from type weight and grey values, not from colour, illustrations or containers. The page is a single narrow column centred on screen, read top to bottom, with the experience timeline as its spine.
 
-The base is deliberately monochrome: white, black and a cool grey scale. The only colour on the page today comes from the official technology logos inside the tags. The system leaves room for **one** future brand accent, which is not yet defined. Until it is chosen, nothing adds colour of its own.
+The base is deliberately monochrome: white, black and a cool grey scale. The one brand colour is **cobalt** (`#2347b5`), and it marks only the present and the interaction layer: the current role, the leadership phrase in each role summary, focus rings and text selection. The technology logos inside the tags keep their own colours, which belong to those brands, not to the site.
 
 Density is moderate. Text is generous (the base size is 1.25rem with line height 1.6) and the space between career entries is wide, so each role can be scanned as its own block.
 
 **Key Characteristics:**
 
-- A white page with a monochrome cool-grey scale. No accent colour yet.
+- A white page with a monochrome cool-grey scale and a single cobalt accent used sparingly.
 - A single variable sans-serif (Onest) at every level.
 - An 800px centred column with a 1rem side gutter on narrow screens.
 - A vertical timeline: a thin line, round markers, and a pulsing marker on the current role.
@@ -118,7 +120,15 @@ Social pills do not use tokens from the scale. They use black with alpha: a 5% f
 
 ### Named Rules
 
-**The One Accent Rule.** The system will accept a single brand colour in the future, and only one. Until it is defined, no element adds colour of its own. The technology logos are the only exception, because their colour belongs to the brand they represent and not to the site.
+**The One Accent Rule.** Cobalt is the only brand colour, and it has exactly these roles:
+
+- the current-role marker and its halo, and the "Actualmente" label (600, cobalt text, 7.9:1 on paper);
+- the highlighter behind the leadership phrase of each role summary (accent-soft, `#dfe6f8`, as a low band under ink text at 600);
+- `:focus-visible` outlines on every link and pill;
+- the text-selection background (white text on cobalt);
+- the pulsing "Estás aquí" marker on the 404.
+
+Nothing else takes it: not headings, tags, pills at rest or decoration. If a new element seems to need colour, use weight or the grey order first. The technology logos are the only other colour on the page, because it belongs to the brands they represent.
 
 **The Grey Hierarchy Rule.** Importance drops in this order: ink, then slate-strong, then slate, then slate-muted. Slate-faint is never used for text. Never skip a step to make something stand out; to stand out, use more weight or size, not a darker grey.
 
@@ -175,12 +185,12 @@ These are the page's only exits, to LinkedIn and GitHub. They are discreet and t
 - **Color:** a 5% black fill, a 10% black border and ink text, with a 20px brand icon on the left.
 - **Spacing:** 8px vertical by 16px horizontal with a 44px minimum height (touch target), an 8px gap between icon and text and 8px between pills.
 - **Hover / active:** the fill rises to 10% black on hover and 15% while pressed, with Tailwind's default colour transition (150ms).
-- **Focus:** a 2px ink outline offset by 2px on `:focus-visible`.
+- **Focus:** a 2px cobalt outline offset by 2px on `:focus-visible`.
 - **Behavior:** they open in a new tab (`target="_blank"`, `rel="noopener noreferrer"`).
 
 ### Not-found Page (404)
 
-Centred vertically in the viewport. A large decorative "404" in ink (700, `clamp(6rem, 24vw, 11rem)`, tracking -0.04em, hidden from assistive tech), then the h1 at Display size ("Esta página no existe.") and one Lead line in first person. Below, a two-step timeline borrowed from the experience component: "Estás aquí" with the requested path (filled in client-side) on a hollow pulsing marker, a dashed slate-faint line, and "Inicio" with a link to diegoberges.com on a solid marker. It ends on one row of pills: "Volver al inicio" (Label at 600, no icon), LinkedIn and GitHub. No error-code label above the heading, no illustration.
+Centred vertically in the viewport. A large decorative "404" in ink (700, `clamp(6rem, 24vw, 11rem)`, tracking -0.04em, hidden from assistive tech), then the h1 at Display size ("Esta página no existe.") and one Lead line in first person. Below, a two-step timeline borrowed from the experience component: "Estás aquí" with the requested path (filled in client-side) on a hollow pulsing cobalt marker, a dashed slate-faint line, and "Inicio" with a link to diegoberges.com on a solid marker. It ends on one row of pills: "Volver al inicio" (Label at 600, no icon), LinkedIn and GitHub. No error-code label above the heading, no illustration.
 
 ### Social Preview Image
 
@@ -196,15 +206,18 @@ These are small, quiet labels that show the stack for each role.
 
 ### Experience Timeline (Signature Component)
 
-This is the spine of the page. It is an ordered list with a thin vertical line in slate-faint. Each entry contains, in order:
+This is the spine of the page, laid out as a **case file**. It is an ordered list with a thin vertical line in slate-faint.
 
-1. The date range (Label, slate-muted).
-2. The role title (Title, ink).
-3. The company and location (Label, slate).
-4. A summary (Body, slate-strong) and achievement bullets (Body, slate-muted, outside discs in slate-faint), both capped at 56ch.
-5. The technology tags.
+From 768px up, each entry is a two-column grid (`10.5rem` rail, 32px gap, content):
 
-The marker for past roles is a 12px circle in slate-strong with an ink-heading border. The **current role** adds a halo using `animate-ping` at 75% opacity, hidden under `prefers-reduced-motion`. It is the only movement on the page.
+- **Rail (the record):** the date range on two lines ("Abril 2022 –" / end), tabular numerals, Label in slate-muted, with "Actualmente" in cobalt at 600 for the current role; the duration below it ("4 años y 7 meses", computed from the machine-readable dates, refreshed client-side for the current role so it does not freeze at build time); then the company (Label at 600, slate-strong) and the city (Label, slate). It starts 4px lower than the content so the first date line sits on the title's line.
+- **Content (the work):** the timeline line runs down its left edge, with the marker centred on the title. Then the role title (Title, ink), the summary (Body, slate-strong) with its leadership phrase highlighted (see the One Accent Rule), the achievement bullets (Body, slate-muted, outside discs in slate-faint), both capped at 56ch, and the technology tags 16px below.
+
+Below 768px the rail stacks on top and the line moves to the entry's left edge: date range, duration, then "Company · City" on one line, then the title and the rest. The marker aligns with the date line.
+
+The highlighted phrase is data, not markup: `description.highlight` in `Experience.astro` must be an exact substring of `summary`; if it is not found, the summary renders plain.
+
+The marker for past roles is a 12px circle in slate-strong with an ink-heading border. The **current role** marker is cobalt, with an `animate-ping` halo at 60% opacity, hidden under `prefers-reduced-motion`. It is the only movement on the page.
 
 ## Do's and Don'ts
 
@@ -214,12 +227,12 @@ The marker for past roles is a 12px circle in slate-strong with an ink-heading b
 - **Do** build hierarchy with weight (400, 600 and 700) and the grey order ink, then slate-strong, then slate, then slate-muted.
 - **Do** use the full pill (9999px) for any new link or label element.
 - **Do** keep motion limited to the current-role marker and hide it under `prefers-reduced-motion`.
-- **Do** introduce a single brand accent, and only one, when it is defined, and use it sparingly.
+- **Do** keep cobalt to the roles the One Accent Rule lists, and nowhere else.
 
 ### Don't:
 
 - **Don't** add shadows, cards or layered surfaces. The page is flat.
 - **Don't** add a second typeface or use Inter (the Flowbite default).
-- **Don't** add decorative colour before the accent is defined. Only technology logos carry colour.
+- **Don't** add decorative colour or a second accent. Only cobalt (in its listed roles) and the technology logos carry colour.
 - **Don't** use blue Flowbite components (such as the unused `Badge`) as if they belonged to the system.
 - **Don't** use slate-faint for text. Its contrast against white is 2.6:1; it is reserved for the timeline line and bullet markers.
