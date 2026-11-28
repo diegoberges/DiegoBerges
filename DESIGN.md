@@ -200,8 +200,8 @@ Centred vertically in the viewport. A large decorative "404" in ink (700, `clamp
 
 These are small, quiet labels that show the stack for each role.
 
-- **Style:** mist fill, a 1px mist-border outline and slate text at Tag weight, with the technology's 14px logo in its original colours.
-- **Shape:** a full pill. The padding is 4px by 8px with a 6px gap between logo and text.
+- **Style:** mist fill, a 1px mist-border outline and slate text at Tag weight, with the technology's 14px symbol in its original colours. Technologies whose only logo is a wordmark (.NET, Oracle, MySQL) are text-only: at 14px a wordmark is noise and repeats the label.
+- **Shape:** a full pill. The padding is 4px by 8px with a 6px gap between symbol and text, or 4px by 10px for a text-only tag.
 - **State:** static and not interactive. Each entry's tags form a `<ul>` labelled "Tecnologías", wrapped with an 8px gap.
 
 ### Experience Timeline (Signature Component)
