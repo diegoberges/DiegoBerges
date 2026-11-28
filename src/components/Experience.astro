@@ -1,26 +1,17 @@
 ---
 import ExperienceItem from "./ExperienceItem.astro";
-import Angular from "./icons/Angular.astro";
-import Html5 from "./icons/Html5.astro";
-import MaterialDesign from "./icons/MaterialDesign.astro";
-import ReactiveX from "./icons/ReactiveX.astro";
-import Sass from "./icons/Sass.astro";
-import TailwindCss from "./icons/TailwindCss.astro";
-import TypeScript from "./icons/TypeScript.astro";
 
 const TAGS = {
-  ANGULAR: { name: "Angular", icon: Angular },
-  TAILWIND: { name: "Tailwind", icon: TailwindCss },
-  MATERIAL: { name: "Material", icon: MaterialDesign },
-  TYPESCRIPT: { name: "TypeScript", icon: TypeScript },
-  HTML: { name: "HTML", icon: Html5 },
-  // .NET, MySQL and Oracle ship wordmark-only logos that are illegible at
-  // 14px and repeat the label, so their tags are text-only.
-  NET: { name: ".NET Core" },
-  RXJS: { name: "RxJS", icon: ReactiveX },
-  MYSQL: { name: "MySQL" },
-  SCSS: { name: "SCSS", icon: Sass },
-  ORACLE: { name: "Oracle" },
+  ANGULAR: "Angular",
+  TAILWIND: "Tailwind",
+  MATERIAL: "Material",
+  TYPESCRIPT: "TypeScript",
+  HTML: "HTML",
+  NET: ".NET Core",
+  RXJS: "RxJS",
+  MYSQL: "MySQL",
+  SCSS: "SCSS",
+  ORACLE: "Oracle",
 };
 
 const EXPERIENCE = [

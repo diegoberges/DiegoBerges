@@ -87,7 +87,7 @@ components:
 
 The site reads like a well-typeset CV on a white page. The content is the design: name, bio and career history, laid out with order and no ornament. Hierarchy comes from type weight and grey values, not from colour, illustrations or containers. The page is a single narrow column centred on screen, read top to bottom, with the experience timeline as its spine.
 
-The base is deliberately monochrome: white, black and a cool grey scale. The one brand colour is **cobalt** (`#2347b5`), and it marks only the present and the interaction layer: the current role, the leadership phrase in each role summary, focus rings and text selection. The technology logos inside the tags keep their own colours, which belong to those brands, not to the site.
+The base is deliberately monochrome: white, black and a cool grey scale. The one brand colour is **cobalt** (`#2347b5`), and it marks only the present and the interaction layer: the current role, the leadership phrase in each role summary, focus rings and text selection. Technology tags are text-only, so cobalt is the only colour on the page.
 
 Density is moderate. Text is generous (the base size is 1.25rem with line height 1.6) and the space between career entries is wide, so each role can be scanned as its own block.
 
@@ -128,7 +128,7 @@ Social pills do not use tokens from the scale. They use black with alpha: a 5% f
 - the text-selection background (white text on cobalt);
 - the pulsing "Estás aquí" marker on the 404.
 
-Nothing else takes it: not headings, tags, pills at rest or decoration. If a new element seems to need colour, use weight or the grey order first. The technology logos are the only other colour on the page, because it belongs to the brands they represent.
+Nothing else takes it: not headings, tags, pills at rest or decoration. If a new element seems to need colour, use weight or the grey order first. No other colour appears on the page.
 
 **The Grey Hierarchy Rule.** Importance drops in this order: ink, then slate-strong, then slate, then slate-muted. Slate-faint is never used for text. Never skip a step to make something stand out; to stand out, use more weight or size, not a darker grey.
 
@@ -200,8 +200,8 @@ Centred vertically in the viewport. A large decorative "404" in ink (700, `clamp
 
 These are small, quiet labels that show the stack for each role.
 
-- **Style:** mist fill, a 1px mist-border outline and slate text at Tag weight, with the technology's 14px symbol in its original colours. Technologies whose only logo is a wordmark (.NET, Oracle, MySQL) are text-only: at 14px a wordmark is noise and repeats the label.
-- **Shape:** a full pill. The padding is 4px by 8px with a 6px gap between symbol and text, or 4px by 10px for a text-only tag.
+- **Style:** mist fill, a 1px mist-border outline and slate text at Tag weight. Text only, with no brand logos: at 14px most logos are noise, and a mix of logo and text-only tags reads as inconsistent.
+- **Shape:** a full pill with 4px by 10px padding.
 - **State:** static and not interactive. Each entry's tags form a `<ul>` labelled "Tecnologías", wrapped with an 8px gap.
 
 ### Experience Timeline (Signature Component)
@@ -210,10 +210,10 @@ This is the spine of the page, laid out as a **case file**. It is an ordered lis
 
 From 768px up, each entry is a two-column grid (`10.5rem` rail, 32px gap, content):
 
-- **Rail (the record):** the date range on two lines ("Abril 2022 –" / end), tabular numerals, Label in slate-muted, with "Actualmente" in cobalt at 600 for the current role; the duration below it ("4 años y 7 meses", computed from the machine-readable dates, refreshed client-side for the current role so it does not freeze at build time); then the company (Label at 600, slate-strong) and the city (Label, slate). It starts 4px lower than the content so the first date line sits on the title's line.
+- **Rail (the record):** the date range on two lines ("Abril 2022 –" / end), tabular numerals, Label in slate-muted, with "Actualmente" in cobalt at 600 for the current role; then the company (Label at 600, slate-strong) and the city (Label, slate). It starts 4px lower than the content so the first date line sits on the title's line.
 - **Content (the work):** the timeline line runs down its left edge, with the marker centred on the title. Then the role title (Title, ink), the summary (Body, slate-strong) with its leadership phrase highlighted (see the One Accent Rule), the achievement bullets (Body, slate-muted, outside discs in slate-faint), both capped at 56ch, and the technology tags 16px below.
 
-Below 768px the rail stacks on top and the line moves to the entry's left edge: date range, duration, then "Company · City" on one line, then the title and the rest. The marker aligns with the date line.
+Below 768px the rail stacks on top and the line moves to the entry's left edge: date range, then "Company · City" on one line, then the title and the rest. The marker aligns with the date line.
 
 The highlighted phrase is data, not markup: `description.highlight` in `Experience.astro` must be an exact substring of `summary`; if it is not found, the summary renders plain.
 
@@ -233,6 +233,6 @@ The marker for past roles is a 12px circle in slate-strong with an ink-heading b
 
 - **Don't** add shadows, cards or layered surfaces. The page is flat.
 - **Don't** add a second typeface or use Inter (the Flowbite default).
-- **Don't** add decorative colour or a second accent. Only cobalt (in its listed roles) and the technology logos carry colour.
+- **Don't** add decorative colour, a second accent or brand logos to the tags. Only cobalt, in its listed roles, carries colour.
 - **Don't** use blue Flowbite components (such as the unused `Badge`) as if they belonged to the system.
 - **Don't** use slate-faint for text. Its contrast against white is 2.6:1; it is reserved for the timeline line and bullet markers.
