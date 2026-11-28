@@ -3,6 +3,8 @@ import type { AstroComponentFactory } from "astro/runtime/server/index.js";
 
 interface DetailedDescription {
   summary: string;
+  /** Exact substring of `summary` to emphasise (the leadership phrase). */
+  highlight?: string;
   bullets?: string[];
 }
 
@@ -35,54 +37,155 @@ const {
   tags,
 } = Astro.props;
 const isCurrent = !endDateTime;
+
+/** Whole months between two "YYYY-MM" values. */
+function monthsBetween(from: string, to: string): number {
+  const [fy, fm] = from.split("-").map(Number);
+  const [ty, tm] = to.split("-").map(Number);
+  return (ty - fy) * 12 + (tm - fm);
+}
+
+function formatDuration(totalMonths: number): string {
+  const years = Math.floor(totalMonths / 12);
+  const months = totalMonths % 12;
+  const parts = [];
+  if (years > 0) parts.push(`${years} ${years === 1 ? "año" : "años"}`);
+  if (months > 0) parts.push(`${months} ${months === 1 ? "mes" : "meses"}`);
+  return parts.length > 0 ? parts.join(" y ") : "Menos de un mes";
+}
+
+const now = new Date();
+const buildMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+const duration = formatDuration(
+  monthsBetween(startDateTime, endDateTime ?? buildMonth),
+);
+
+const summary =
+  typeof description === "string" ? description : description.summary;
+const highlight =
+  typeof description === "string" ? undefined : description.highlight;
+const highlightAt = highlight ? summary.indexOf(highlight) : -1;
+const summaryParts =
+  highlight && highlightAt >= 0
+    ? [
+        summary.slice(0, highlightAt),
+        highlight,
+        summary.slice(highlightAt + highlight.length),
+      ]
+    : null;
+const bullets =
+  typeof description === "string" ? [] : (description.bullets ?? []);
 ---
 
-{
-  isCurrent ? (
-    <span class="absolute -inset-s-1.5 mt-px flex size-3" aria-hidden="true">
-      <span class="absolute inline-flex size-full animate-ping rounded-full bg-gray-700 opacity-75 motion-reduce:hidden" />
-      <span class="relative inline-flex size-3 rounded-full border border-gray-900 bg-gray-700" />
+<div class="text-sm md:pt-1 md:pb-12">
+  <p class="flex flex-col text-gray-500 md:leading-snug">
+    <span class="tabular-nums">
+      <time datetime={startDateTime}>{startDate}</time>
+      {" – "}
+      <span class="md:block">
+        {
+          endDateTime ? (
+            <time datetime={endDateTime}>{endDate}</time>
+          ) : (
+            <span class="font-semibold text-accent">{endDate}</span>
+          )
+        }
+      </span>
     </span>
-  ) : (
-    <div
-      class="absolute w-3 h-3 rounded-full mt-px -inset-s-1.5 border border-gray-900 bg-gray-700"
-      aria-hidden="true"
-    />
-  )
-}
-<p class="text-sm leading-none text-gray-500 tabular-nums">
-  <time datetime={startDateTime}>{startDate}</time>
-  {" – "}
-  {endDateTime ? <time datetime={endDateTime}>{endDate}</time> : endDate}
-</p>
-<h3 class="mt-2 text-lg font-semibold text-balance">{title}</h3>
-<p class="text-sm text-gray-600">{company}, {location}</p>
-{
-  typeof description === "string" ? (
-    <p class="mb-4 mt-2 max-w-[56ch] text-base font-normal text-gray-700 text-pretty">
-      {description}
+    <span
+      class="md:mt-1"
+      data-duration-since={isCurrent ? startDateTime : undefined}
+    >
+      {duration}
+    </span>
+  </p>
+  <p class="mt-1 flex flex-wrap gap-x-2 md:mt-3 md:flex-col md:leading-snug">
+    <span class="font-semibold text-gray-700">{company}</span>
+    <span class="text-gray-500 md:hidden" aria-hidden="true">·</span>
+    <span class="text-gray-600">{location}</span>
+  </p>
+</div>
+
+<div
+  class="mt-3 md:relative md:mt-0 md:border-s md:border-gray-400 md:ps-6 md:pb-12"
+>
+  {
+    isCurrent ? (
+      <span
+        class="absolute -inset-s-1.5 top-1 flex size-3 md:top-2"
+        aria-hidden="true"
+      >
+        <span class="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:hidden" />
+        <span class="relative inline-flex size-3 rounded-full border border-accent bg-accent" />
+      </span>
+    ) : (
+      <span
+        class="absolute -inset-s-1.5 top-1 size-3 rounded-full border border-gray-900 bg-gray-700 md:top-2"
+        aria-hidden="true"
+      />
+    )
+  }
+  <h3 class="text-lg leading-7 font-semibold text-balance">{title}</h3>
+
+  <div class="mt-2 max-w-[56ch] text-base text-pretty">
+    <p class="text-gray-700">
+      {
+        summaryParts ? (
+          <>
+            {summaryParts[0]}
+            <strong class="box-decoration-clone bg-[linear-gradient(transparent_58%,var(--color-accent-soft)_58%)] font-semibold text-black">
+              {summaryParts[1]}
+            </strong>
+            {summaryParts[2]}
+          </>
+        ) : (
+          summary
+        )
+      }
     </p>
-  ) : (
-    <div class="mb-4 mt-2 max-w-[56ch] text-base font-normal text-pretty">
-      <p class="text-gray-700">{description.summary}</p>
-      {description.bullets && (
+    {
+      bullets.length > 0 && (
         <ul class="mt-2 list-outside list-disc space-y-1 ps-5 text-gray-500 marker:text-gray-400">
-          {description.bullets.map((bullet) => (
+          {bullets.map((bullet) => (
             <li>{bullet}</li>
           ))}
         </ul>
-      )}
-    </div>
-  )
-}
+      )
+    }
+  </div>
 
-<ul class="flex flex-wrap gap-2" aria-label="Tecnologías" role="list">
-  {
-    tags.map((tag) => (
-      <li class="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-gray-100 px-2 py-1 text-xs font-semibold text-gray-600">
-        <tag.icon class="size-3.5" aria-hidden="true" />
-        {tag.name}
-      </li>
-    ))
+  <ul class="mt-4 flex flex-wrap gap-2" aria-label="Tecnologías" role="list">
+    {
+      tags.map((tag) => (
+        <li class="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-gray-100 px-2 py-1 text-xs font-semibold text-gray-600">
+          <tag.icon class="size-3.5" aria-hidden="true" />
+          {tag.name}
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<script>
+  // Keep the current role's duration fresh between deploys: the static build
+  // freezes it at build time.
+  function monthsSince(value: string): number {
+    const [y, m] = value.split("-").map(Number);
+    const now = new Date();
+    return (now.getFullYear() - y) * 12 + (now.getMonth() + 1 - m);
   }
-</ul>
+  function format(total: number): string {
+    const years = Math.floor(total / 12);
+    const months = total % 12;
+    const parts: string[] = [];
+    if (years > 0) parts.push(`${years} ${years === 1 ? "año" : "años"}`);
+    if (months > 0) parts.push(`${months} ${months === 1 ? "mes" : "meses"}`);
+    return parts.length > 0 ? parts.join(" y ") : "Menos de un mes";
+  }
+  for (const el of document.querySelectorAll<HTMLElement>(
+    "[data-duration-since]",
+  )) {
+    const since = el.dataset.durationSince;
+    if (since) el.textContent = format(monthsSince(since));
+  }
+</script>

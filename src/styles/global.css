@@ -1,3 +1,13 @@
 @import "tailwindcss" source("../");
 @import "flowbite/src/themes/default";
 @plugin "flowbite/plugin";
+
+/*
+ * The single brand accent (cobalt). It only marks the present and the
+ * interaction layer: the current-role marker and label, the highlighted
+ * leadership phrase in each role summary, focus rings and text selection.
+ */
+@theme {
+  --color-accent: #2347b5;
+  --color-accent-soft: #dfe6f8;
+}
