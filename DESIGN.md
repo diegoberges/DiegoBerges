@@ -222,7 +222,7 @@ The emphasis is data, not markup: `description.highlight` in `Experience.astro` 
 
 The timeline ends on an **origin marker**: a hollow 12px circle with a 2px slate-faint border, 48px below the last role, centred on the line. It closes the page where the career starts and echoes the hollow "Estás aquí" marker of the 404.
 
-The marker for past roles is a 12px circle in slate-strong with an ink-heading border. The **current role** marker is cobalt, with an `animate-ping` halo at 60% opacity that runs three times on load and then stops (WCAG 2.2.2), hidden under `prefers-reduced-motion`. It is the only movement on the page.
+The marker for past roles is a 12px circle in slate-strong with an ink-heading border. The **current role** marker is cobalt, with an `animate-ping` halo at 60% opacity that pulses continuously (a deliberate choice: a living marker for the present), hidden under `prefers-reduced-motion`. It is the only movement on the page.
 
 ## Do's and Don'ts
 
