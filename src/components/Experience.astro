@@ -27,9 +27,18 @@ const EXPERIENCE = [
         "Lidero el desarrollo frontend en Angular 20+ para proyectos de administración pública (Gobierno de Aragón), coordinando el equipo de desarrollo.",
       highlight: "Lidero el desarrollo frontend en Angular 20+",
       bullets: [
-        "Desarrollo y optimizo aplicaciones ya en producción, además de dirigir la migración de proyectos legacy a arquitecturas Angular modernas (Signals, standalone components, zoneless), mejorando la mantenibilidad y preparando el código para futuras evoluciones del framework.",
-        "Establecí el proceso de revisión técnica de código (Pull Requests), elevando la calidad y consistencia del código entregado por el equipo.",
-        "Aplico buenas prácticas de rendimiento en Angular (lazy loading, OnPush/Signals para minimizar ciclos de detección de cambios, optimización de bundle size), mejorando los tiempos de carga y la fluidez de las aplicaciones.",
+        {
+          lead: "Desarrollo y optimizo aplicaciones ya en producción",
+          text: "Desarrollo y optimizo aplicaciones ya en producción, además de dirigir la migración de proyectos legacy a arquitecturas Angular modernas (Signals, standalone components, zoneless), mejorando la mantenibilidad y preparando el código para futuras evoluciones del framework.",
+        },
+        {
+          lead: "Establecí el proceso de revisión técnica de código (Pull Requests)",
+          text: "Establecí el proceso de revisión técnica de código (Pull Requests), elevando la calidad y consistencia del código entregado por el equipo.",
+        },
+        {
+          lead: "Aplico buenas prácticas de rendimiento en Angular",
+          text: "Aplico buenas prácticas de rendimiento en Angular (lazy loading, OnPush/Signals para minimizar ciclos de detección de cambios, optimización de bundle size), mejorando los tiempos de carga y la fluidez de las aplicaciones.",
+        },
       ],
     },
     tags: [TAGS.ANGULAR, TAGS.RXJS, TAGS.TAILWIND, TAGS.TYPESCRIPT],
@@ -47,9 +56,18 @@ const EXPERIENCE = [
         "Desarrollé software de gestión para entidades públicas en .NET Core 3.0, con arquitectura MVVM y DDD, coordinando el equipo de desarrollo.",
       highlight: "coordinando el equipo de desarrollo",
       bullets: [
-        "Construí aplicaciones de escritorio y servicios siguiendo los patrones arquitectónicos definidos (MVVM, DDD, ReactiveUI), garantizando una base de código mantenible y escalable.",
-        "Establecí el proceso de revisión técnica de código (Pull Requests), elevando la calidad y consistencia del código entregado por el equipo.",
-        "Trabajé con acceso a datos mediante Dapper, Linq y Automapper, siguiendo los estándares de arquitectura definidos para el proyecto.",
+        {
+          lead: "Construí aplicaciones de escritorio y servicios",
+          text: "Construí aplicaciones de escritorio y servicios siguiendo los patrones arquitectónicos definidos (MVVM, DDD, ReactiveUI), garantizando una base de código mantenible y escalable.",
+        },
+        {
+          lead: "Establecí el proceso de revisión técnica de código (Pull Requests)",
+          text: "Establecí el proceso de revisión técnica de código (Pull Requests), elevando la calidad y consistencia del código entregado por el equipo.",
+        },
+        {
+          lead: "Trabajé con acceso a datos",
+          text: "Trabajé con acceso a datos mediante Dapper, Linq y Automapper, siguiendo los estándares de arquitectura definidos para el proyecto.",
+        },
       ],
     },
     tags: [TAGS.NET, TAGS.ORACLE],
@@ -67,10 +85,22 @@ const EXPERIENCE = [
         "Entré como programador web construyendo páginas corporativas y CRMs a medida en AngularJS, y con el tiempo acabé liderando el Departamento Web para el sector Utility (electricidad y gas).",
       highlight: "acabé liderando el Departamento Web",
       bullets: [
-        "Coordinaba al equipo y gestionaba los proyectos de principio a fin, desde la toma de requisitos con el cliente hasta la planificación de plazos de entrega.",
-        "Desarrollaba APIs internas y de cliente, además de nuevos proyectos web para el sector.",
-        "Optimicé el rendimiento de los desarrollos en producción.",
-        "Implanté las primeras herramientas de integración continua del equipo, mejorando el flujo de despliegue.",
+        {
+          lead: "Coordinaba al equipo y gestionaba los proyectos de principio a fin",
+          text: "Coordinaba al equipo y gestionaba los proyectos de principio a fin, desde la toma de requisitos con el cliente hasta la planificación de plazos de entrega.",
+        },
+        {
+          lead: "Desarrollaba APIs internas y de cliente",
+          text: "Desarrollaba APIs internas y de cliente, además de nuevos proyectos web para el sector.",
+        },
+        {
+          lead: "Optimicé el rendimiento de los desarrollos en producción",
+          text: "Optimicé el rendimiento de los desarrollos en producción.",
+        },
+        {
+          lead: "Implanté las primeras herramientas de integración continua del equipo",
+          text: "Implanté las primeras herramientas de integración continua del equipo, mejorando el flujo de despliegue.",
+        },
       ],
     },
     tags: [
@@ -113,3 +143,7 @@ function orderTags(tags: string[]) {
     ))
   }
 </ol>
+<!-- Origin marker: closes the timeline where the career starts. -->
+<span
+  class="-ms-[5.5px] block size-3 rounded-full border-2 border-gray-400 bg-white md:ms-[calc(12.5rem-5.5px)]"
+  aria-hidden="true"></span>
