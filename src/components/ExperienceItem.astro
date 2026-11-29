@@ -17,8 +17,11 @@ interface Props {
   /** Machine-readable end; omit it to mark the current role */
   endDateTime?: string;
   description: string | DetailedDescription;
-  /** Technology names, shown as text-only tags. */
-  tags: string[];
+  /**
+   * Technology tags, already ordered. `recurring` marks a technology used in
+   * more than one role; it gets the stronger outlined style.
+   */
+  tags: { name: string; recurring: boolean }[];
 }
 
 const {
@@ -123,8 +126,16 @@ const bullets =
   <ul class="mt-4 flex flex-wrap gap-2" aria-label="Tecnologías" role="list">
     {
       tags.map((tag) => (
-        <li class="rounded-full border border-gray-200 bg-gray-100 px-2.5 py-1 text-xs font-semibold text-gray-600">
-          {tag}
+        <li
+          class:list={[
+            "rounded-full border px-2.5 py-1 text-xs font-semibold",
+            tag.recurring
+              ? "border-gray-500 bg-white text-black"
+              : "border-gray-200 bg-gray-100 text-gray-600",
+          ]}
+        >
+          {tag.name}
+          {tag.recurring && <span class="sr-only">, en varios puestos</span>}
         </li>
       ))
     }

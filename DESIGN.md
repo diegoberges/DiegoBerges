@@ -200,8 +200,11 @@ Centred vertically in the viewport. A large decorative "404" in ink (700, `clamp
 
 These are small, quiet labels that show the stack for each role.
 
-- **Style:** mist fill, a 1px mist-border outline and slate text at Tag weight. Text only, with no brand logos: at 14px most logos are noise, and a mix of logo and text-only tags reads as inconsistent.
+- **Style:** text only, with no brand logos: at 14px most logos are noise, and a mix of logo and text-only tags reads as inconsistent. Two variants:
+  - **Recurring** (the technology appears in more than one role): paper fill, a 1px slate-muted border and ink text at Tag weight. These lead every tag row, in the same order across roles (most roles first, then first appearance), so they line up vertically and the constants of the career read at a glance. Screen readers hear ", en varios puestos" after the name.
+  - **Single-role:** mist fill, a 1px mist-border outline and slate text at Tag weight, after the recurring ones in their original order.
 - **Shape:** a full pill with 4px by 10px padding.
+- **Source:** recurrence is computed in `Experience.astro` from the `tags` of every role, so adding a role updates it with no manual marking.
 - **State:** static and not interactive. Each entry's tags form a `<ul>` labelled "Tecnologías", wrapped with an 8px gap.
 
 ### Experience Timeline (Signature Component)
