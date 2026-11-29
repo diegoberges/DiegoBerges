@@ -192,6 +192,10 @@ These are the page's only exits, to LinkedIn and GitHub. They are discreet and t
 
 Centred vertically in the viewport. A large decorative "404" in ink (700, `clamp(6rem, 24vw, 11rem)`, tracking -0.04em, hidden from assistive tech), then the h1 at 1.875rem/700 ("Esta página no existe."; the numeral already carries the display role) and one Lead line in first person. Below, a two-step timeline borrowed from the experience component: "Estás aquí" with the requested path (filled in client-side) on a hollow pulsing cobalt marker, a dashed slate-faint line, and "Inicio" with "diegoberges.com" as plain slate text at 400 (data, not a destination) on a solid marker (the "Volver al inicio" pill is the single way home, so the page has no duplicate link). It ends on one row of pills: "Volver al inicio" (Label at 600, no icon), LinkedIn and GitHub. No error-code label above the heading, no illustration.
 
+### Favicon
+
+The current-role marker, lifted out of the timeline: a cobalt dot (r 14 of 64) inside a 22% cobalt halo (r 22), on a 4px slate-faint line running the full height. `public/favicon.svg` switches to a dark variant under `prefers-color-scheme: dark` (dot and halo in a lighter cobalt `#7a92d8`, line in slate-muted) so it holds on dark tabs. `public/favicon.ico` (16, 32 and 48px PNGs) is the fallback for older browsers and feed readers, and `public/apple-touch-icon.png` (180px) puts the mark at 70% on an opaque paper tile, because iOS fills transparency with black.
+
 ### Social Preview Image
 
 `public/og.png`, 1200×630: the name in Onest 700 on paper, one slate-strong line with the role, specialism, years and city, and the domain beside a timeline marker. It follows the same monochrome rules as the page.
