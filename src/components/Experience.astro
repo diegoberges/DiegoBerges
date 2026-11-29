@@ -83,13 +83,32 @@ const EXPERIENCE = [
     ],
   },
 ];
+
+// Technologies that appear in more than one role lead every tag row, in the
+// same order (most roles first, then first appearance), so the constants of
+// the career sit at the start of each row. All tags share one style.
+const usage = new Map<string, number>();
+for (const { tags } of EXPERIENCE) {
+  for (const tag of new Set(tags)) usage.set(tag, (usage.get(tag) ?? 0) + 1);
+}
+const recurring = [...usage.entries()]
+  .filter(([, count]) => count > 1)
+  .sort((a, b) => b[1] - a[1])
+  .map(([tag]) => tag);
+
+function orderTags(tags: string[]) {
+  return [
+    ...recurring.filter((tag) => tags.includes(tag)),
+    ...tags.filter((tag) => !recurring.includes(tag)),
+  ];
+}
 ---
 
 <ol>
   {
     EXPERIENCE.map((experience) => (
       <li class="relative grid border-s border-gray-400 ps-5 pb-12 md:grid-cols-[10.5rem_1fr] md:gap-x-8 md:border-s-0 md:ps-0 md:pb-0">
-        <ExperienceItem {...experience} />
+        <ExperienceItem {...experience} tags={orderTags(experience.tags)} />
       </li>
     ))
   }
