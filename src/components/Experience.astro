@@ -84,9 +84,9 @@ const EXPERIENCE = [
   },
 ];
 
-// Technologies that appear in more than one role, ordered by how many roles
-// use them (then by first appearance). They lead every tag row in this same
-// order, so they line up across roles and read as the constant of the career.
+// Technologies that appear in more than one role lead every tag row, in the
+// same order (most roles first, then first appearance), so the constants of
+// the career sit at the start of each row. All tags share one style.
 const usage = new Map<string, number>();
 for (const { tags } of EXPERIENCE) {
   for (const tag of new Set(tags)) usage.set(tag, (usage.get(tag) ?? 0) + 1);
@@ -97,11 +97,9 @@ const recurring = [...usage.entries()]
   .map(([tag]) => tag);
 
 function orderTags(tags: string[]) {
-  const shared = recurring.filter((tag) => tags.includes(tag));
-  const own = tags.filter((tag) => !recurring.includes(tag));
   return [
-    ...shared.map((name) => ({ name, recurring: true })),
-    ...own.map((name) => ({ name, recurring: false })),
+    ...recurring.filter((tag) => tags.includes(tag)),
+    ...tags.filter((tag) => !recurring.includes(tag)),
   ];
 }
 ---
