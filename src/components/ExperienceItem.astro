@@ -39,6 +39,9 @@ const {
   tags,
 } = Astro.props;
 const isCurrent = !endDateTime;
+// The heading's accessible name carries company and dates, because the visual
+// rail is aria-hidden; it starts with the visible title so voice control works.
+const srDetails = `, ${company}, ${location}. ${startDate} – ${endDate}`;
 
 const summary =
   typeof description === "string" ? description : description.summary;
@@ -71,7 +74,15 @@ const bullets = (
 });
 ---
 
-<div class="text-sm md:sticky md:top-8 md:self-start md:pt-1 md:pb-12">
+<!--
+  The rail repeats what the heading already announces to assistive tech (see
+  the sr-only text in the h3), so it is hidden from it: heading navigation
+  lands on the title and hears role, company and dates at once.
+-->
+<div
+  class="text-sm md:sticky md:top-8 md:self-start md:pt-1 md:pb-12"
+  aria-hidden="true"
+>
   <p class="text-gray-500 tabular-nums md:leading-snug">
     <time datetime={startDateTime}>{startDate}</time>
     {" – "}
@@ -101,7 +112,7 @@ const bullets = (
         class="absolute -inset-s-1.5 top-1 flex size-3 md:top-2"
         aria-hidden="true"
       >
-        <span class="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:hidden" />
+        <span class="absolute inline-flex size-full animate-ping [animation-iteration-count:3] rounded-full bg-accent opacity-60 motion-reduce:hidden" />
         <span class="relative inline-flex size-3 rounded-full border border-accent bg-accent" />
       </span>
     ) : (
@@ -111,7 +122,12 @@ const bullets = (
       />
     )
   }
-  <h3 class="text-lg leading-7 font-semibold text-balance">{title}</h3>
+  <h3
+    class="text-lg leading-7 font-semibold text-balance"
+    aria-label={`${title}${srDetails}`}
+  >
+    {title}
+  </h3>
 
   <div class="mt-2 max-w-[56ch] text-base text-pretty">
     <p class="text-gray-700">

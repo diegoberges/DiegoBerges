@@ -123,7 +123,7 @@ Social pills do not use tokens from the scale. They use black with alpha: a 5% f
 **The One Accent Rule.** Cobalt is the only brand colour, and it has exactly these roles:
 
 - the current-role marker and its halo, and the "Actualmente" label (600, cobalt text, 7.9:1 on paper);
-- the highlighter behind the leadership phrase of each role summary (accent-soft, `#cdd9f7`, a band from 40% to 92% of the line box under ink text at 600, so it reads as a marker pen, not as a link underline). One phrase per role, always the leadership one;
+- the highlighter behind the leadership phrase of each role summary (accent-soft, `#cdd9f7`, a band from 40% to 92% of the line box under ink text at 600, so it reads as a marker pen, not as a link underline). One phrase per role, always the leadership one; when the same phrase appears in two roles, it is highlighted only where it is that role's main leadership claim;
 - `:focus-visible` outlines on every link and pill;
 - the text-selection background (white text on cobalt);
 - the pulsing "Estás aquí" marker on the 404.
@@ -190,7 +190,7 @@ These are the page's only exits, to LinkedIn and GitHub. They are discreet and t
 
 ### Not-found Page (404)
 
-Centred vertically in the viewport. A large decorative "404" in ink (700, `clamp(6rem, 24vw, 11rem)`, tracking -0.04em, hidden from assistive tech), then the h1 at 1.875rem/700 ("Esta página no existe."; the numeral already carries the display role) and one Lead line in first person. Below, a two-step timeline borrowed from the experience component: "Estás aquí" with the requested path (filled in client-side) on a hollow pulsing cobalt marker, a dashed slate-faint line, and "Inicio" with "diegoberges.com" as plain text on a solid marker (the "Volver al inicio" pill is the single way home, so the page has no duplicate link). It ends on one row of pills: "Volver al inicio" (Label at 600, no icon), LinkedIn and GitHub. No error-code label above the heading, no illustration.
+Centred vertically in the viewport. A large decorative "404" in ink (700, `clamp(6rem, 24vw, 11rem)`, tracking -0.04em, hidden from assistive tech), then the h1 at 1.875rem/700 ("Esta página no existe."; the numeral already carries the display role) and one Lead line in first person. Below, a two-step timeline borrowed from the experience component: "Estás aquí" with the requested path (filled in client-side) on a hollow pulsing cobalt marker, a dashed slate-faint line, and "Inicio" with "diegoberges.com" as plain slate text at 400 (data, not a destination) on a solid marker (the "Volver al inicio" pill is the single way home, so the page has no duplicate link). It ends on one row of pills: "Volver al inicio" (Label at 600, no icon), LinkedIn and GitHub. No error-code label above the heading, no illustration.
 
 ### Social Preview Image
 
@@ -212,7 +212,9 @@ This is the spine of the page, laid out as a **case file**. It is an ordered lis
 From 768px up, each entry is a two-column grid (`10.5rem` rail, 32px gap, content):
 
 - **Rail (the record):** the date range on two lines ("Abril 2022 –" / end), tabular numerals, Label in slate-muted, with "Actualmente" in cobalt at 600 for the current role; then the company (Label at 600, slate-strong) and the city (Label, slate). It starts 4px lower than the content so the first date line sits on the title's line, and it is sticky (`top: 2rem`) within its entry, so date and company stay in view while the role is read.
-- **Content (the work):** the timeline line runs down its left edge, with the marker centred on the title. Then the role title (Title, ink), the summary (Body, slate-strong) with its leadership phrase highlighted (see the One Accent Rule), the achievement bullets (Body, slate-muted, outside discs in slate-faint; each bullet's opening phrase in slate-strong at 500 so a scan reads the verbs), both capped at 56ch, and the technology tags 16px below.
+- **Content (the work):** the timeline line runs down its left edge, with the marker centred on the title. Then the role title (Title, ink), the summary (Body, slate-strong) with its leadership phrase highlighted (see the One Accent Rule), the achievement bullets (Body, slate-muted, outside discs in slate-faint; each bullet's opening phrase, 2 to 5 words and never more than about 40% of the bullet, in slate-strong at 500 so a scan reads the verbs; a bullet with no clear verb hook has no lead), both capped at 56ch, and the technology tags 16px below.
+
+The rail is `aria-hidden`: each role's `<h3>` carries an `aria-label` that starts with the visible title and adds company, city and dates, so heading navigation hears the whole record at once.
 
 Below 768px the rail stacks on top and the line moves to the entry's left edge: date range, then "Company · City" on one line, then the title and the rest. The marker aligns with the date line.
 
@@ -220,7 +222,7 @@ The emphasis is data, not markup: `description.highlight` in `Experience.astro` 
 
 The timeline ends on an **origin marker**: a hollow 12px circle with a 2px slate-faint border, 48px below the last role, centred on the line. It closes the page where the career starts and echoes the hollow "Estás aquí" marker of the 404.
 
-The marker for past roles is a 12px circle in slate-strong with an ink-heading border. The **current role** marker is cobalt, with an `animate-ping` halo at 60% opacity, hidden under `prefers-reduced-motion`. It is the only movement on the page.
+The marker for past roles is a 12px circle in slate-strong with an ink-heading border. The **current role** marker is cobalt, with an `animate-ping` halo at 60% opacity that runs three times on load and then stops (WCAG 2.2.2), hidden under `prefers-reduced-motion`. It is the only movement on the page.
 
 ## Do's and Don'ts
 
