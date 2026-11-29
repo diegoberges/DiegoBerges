@@ -12,7 +12,7 @@ colors:
   mist-border: "#e5e7eb"
   mist: "#f3f4f6"
   accent: "#2347b5"
-  accent-soft: "#dfe6f8"
+  accent-soft: "#cdd9f7"
 typography:
   display:
     fontFamily: "Onest Variable, sans-serif"
@@ -123,7 +123,7 @@ Social pills do not use tokens from the scale. They use black with alpha: a 5% f
 **The One Accent Rule.** Cobalt is the only brand colour, and it has exactly these roles:
 
 - the current-role marker and its halo, and the "Actualmente" label (600, cobalt text, 7.9:1 on paper);
-- the highlighter behind the leadership phrase of each role summary (accent-soft, `#dfe6f8`, as a low band under ink text at 600);
+- the highlighter behind the leadership phrase of each role summary (accent-soft, `#cdd9f7`, a band from 40% to 92% of the line box under ink text at 600, so it reads as a marker pen, not as a link underline). One phrase per role, always the leadership one;
 - `:focus-visible` outlines on every link and pill;
 - the text-selection background (white text on cobalt);
 - the pulsing "Estás aquí" marker on the 404.
@@ -153,7 +153,7 @@ Onest is declared on `html` and overrides the default Flowbite stack (Inter), wh
 
 ### Named Rules
 
-**The One Family Rule.** All text uses Onest. Hierarchy comes from size and weight (400, 600 and 700), never from a second family.
+**The One Family Rule.** All text uses Onest. Hierarchy comes from size and weight (400, 600 and 700, plus 500 only for the opening phrase of each achievement bullet), never from a second family.
 
 ## Layout
 
@@ -190,7 +190,7 @@ These are the page's only exits, to LinkedIn and GitHub. They are discreet and t
 
 ### Not-found Page (404)
 
-Centred vertically in the viewport. A large decorative "404" in ink (700, `clamp(6rem, 24vw, 11rem)`, tracking -0.04em, hidden from assistive tech), then the h1 at Display size ("Esta página no existe.") and one Lead line in first person. Below, a two-step timeline borrowed from the experience component: "Estás aquí" with the requested path (filled in client-side) on a hollow pulsing cobalt marker, a dashed slate-faint line, and "Inicio" with a link to diegoberges.com on a solid marker. It ends on one row of pills: "Volver al inicio" (Label at 600, no icon), LinkedIn and GitHub. No error-code label above the heading, no illustration.
+Centred vertically in the viewport. A large decorative "404" in ink (700, `clamp(6rem, 24vw, 11rem)`, tracking -0.04em, hidden from assistive tech), then the h1 at 1.875rem/700 ("Esta página no existe."; the numeral already carries the display role) and one Lead line in first person. Below, a two-step timeline borrowed from the experience component: "Estás aquí" with the requested path (filled in client-side) on a hollow pulsing cobalt marker, a dashed slate-faint line, and "Inicio" with "diegoberges.com" as plain text on a solid marker (the "Volver al inicio" pill is the single way home, so the page has no duplicate link). It ends on one row of pills: "Volver al inicio" (Label at 600, no icon), LinkedIn and GitHub. No error-code label above the heading, no illustration.
 
 ### Social Preview Image
 
@@ -211,12 +211,14 @@ This is the spine of the page, laid out as a **case file**. It is an ordered lis
 
 From 768px up, each entry is a two-column grid (`10.5rem` rail, 32px gap, content):
 
-- **Rail (the record):** the date range on two lines ("Abril 2022 –" / end), tabular numerals, Label in slate-muted, with "Actualmente" in cobalt at 600 for the current role; then the company (Label at 600, slate-strong) and the city (Label, slate). It starts 4px lower than the content so the first date line sits on the title's line.
-- **Content (the work):** the timeline line runs down its left edge, with the marker centred on the title. Then the role title (Title, ink), the summary (Body, slate-strong) with its leadership phrase highlighted (see the One Accent Rule), the achievement bullets (Body, slate-muted, outside discs in slate-faint), both capped at 56ch, and the technology tags 16px below.
+- **Rail (the record):** the date range on two lines ("Abril 2022 –" / end), tabular numerals, Label in slate-muted, with "Actualmente" in cobalt at 600 for the current role; then the company (Label at 600, slate-strong) and the city (Label, slate). It starts 4px lower than the content so the first date line sits on the title's line, and it is sticky (`top: 2rem`) within its entry, so date and company stay in view while the role is read.
+- **Content (the work):** the timeline line runs down its left edge, with the marker centred on the title. Then the role title (Title, ink), the summary (Body, slate-strong) with its leadership phrase highlighted (see the One Accent Rule), the achievement bullets (Body, slate-muted, outside discs in slate-faint; each bullet's opening phrase in slate-strong at 500 so a scan reads the verbs), both capped at 56ch, and the technology tags 16px below.
 
 Below 768px the rail stacks on top and the line moves to the entry's left edge: date range, then "Company · City" on one line, then the title and the rest. The marker aligns with the date line.
 
-The highlighted phrase is data, not markup: `description.highlight` in `Experience.astro` must be an exact substring of `summary`; if it is not found, the summary renders plain.
+The emphasis is data, not markup: `description.highlight` in `Experience.astro` must be an exact substring of `summary`, and each bullet's `lead` must be an exact prefix of its `text`. The build fails with a named error if either does not match, so an edit cannot silently drop the emphasis.
+
+The timeline ends on an **origin marker**: a hollow 12px circle with a 2px slate-faint border, 48px below the last role, centred on the line. It closes the page where the career starts and echoes the hollow "Estás aquí" marker of the 404.
 
 The marker for past roles is a 12px circle in slate-strong with an ink-heading border. The **current role** marker is cobalt, with an `animate-ping` halo at 60% opacity, hidden under `prefers-reduced-motion`. It is the only movement on the page.
 
@@ -225,7 +227,7 @@ The marker for past roles is a 12px circle in slate-strong with an ink-heading b
 ### Do:
 
 - **Do** keep the 800px column with its `max-w-[calc(100%-2rem)]` cap. Without it, mobile loses its gutters.
-- **Do** build hierarchy with weight (400, 600 and 700) and the grey order ink, then slate-strong, then slate, then slate-muted.
+- **Do** build hierarchy with weight (400, 600 and 700; 500 only for bullet openings) and the grey order ink, then slate-strong, then slate, then slate-muted.
 - **Do** use the full pill (9999px) for any new link or label element.
 - **Do** keep motion limited to the current-role marker and hide it under `prefers-reduced-motion`.
 - **Do** keep cobalt to the roles the One Accent Rule lists, and nowhere else.

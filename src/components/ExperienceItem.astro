@@ -1,9 +1,15 @@
 ---
+/**
+ * An achievement. `lead` is the opening phrase of `text` (an exact prefix),
+ * set slightly stronger so a quick scan reads the verbs.
+ */
+type Bullet = string | { lead: string; text: string };
+
 interface DetailedDescription {
   summary: string;
   /** Exact substring of `summary` to emphasise (the leadership phrase). */
   highlight?: string;
-  bullets?: string[];
+  bullets?: Bullet[];
 }
 
 interface Props {
@@ -39,6 +45,11 @@ const summary =
 const highlight =
   typeof description === "string" ? undefined : description.highlight;
 const highlightAt = highlight ? summary.indexOf(highlight) : -1;
+if (highlight && highlightAt < 0) {
+  throw new Error(
+    `ExperienceItem "${title}": highlight "${highlight}" is not in the summary.`,
+  );
+}
 const summaryParts =
   highlight && highlightAt >= 0
     ? [
@@ -47,11 +58,20 @@ const summaryParts =
         summary.slice(highlightAt + highlight.length),
       ]
     : null;
-const bullets =
-  typeof description === "string" ? [] : (description.bullets ?? []);
+const bullets = (
+  typeof description === "string" ? [] : (description.bullets ?? [])
+).map((bullet) => {
+  if (typeof bullet === "string") return { lead: "", rest: bullet };
+  if (!bullet.text.startsWith(bullet.lead)) {
+    throw new Error(
+      `ExperienceItem "${title}": lead "${bullet.lead}" does not open its bullet.`,
+    );
+  }
+  return { lead: bullet.lead, rest: bullet.text.slice(bullet.lead.length) };
+});
 ---
 
-<div class="text-sm md:pt-1 md:pb-12">
+<div class="text-sm md:sticky md:top-8 md:self-start md:pt-1 md:pb-12">
   <p class="text-gray-500 tabular-nums md:leading-snug">
     <time datetime={startDateTime}>{startDate}</time>
     {" – "}
@@ -99,7 +119,7 @@ const bullets =
         summaryParts ? (
           <>
             {summaryParts[0]}
-            <strong class="box-decoration-clone bg-[linear-gradient(transparent_58%,var(--color-accent-soft)_58%)] font-semibold text-black">
+            <strong class="box-decoration-clone bg-[linear-gradient(transparent_40%,var(--color-accent-soft)_40%,var(--color-accent-soft)_92%,transparent_92%)] font-semibold text-black">
               {summaryParts[1]}
             </strong>
             {summaryParts[2]}
@@ -112,8 +132,11 @@ const bullets =
     {
       bullets.length > 0 && (
         <ul class="mt-2 list-outside list-disc space-y-1 ps-5 text-gray-500 marker:text-gray-400">
-          {bullets.map((bullet) => (
-            <li>{bullet}</li>
+          {bullets.map(({ lead, rest }) => (
+            <li>
+              {lead && <span class="font-medium text-gray-700">{lead}</span>}
+              {rest}
+            </li>
           ))}
         </ul>
       )
