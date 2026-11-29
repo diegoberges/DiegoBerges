@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-27T08:14:29.053823+00:00",
+  "generatedAt": "2026-11-29T08:37:05.826035+00:00",
   "title": "Design System: Diego Berges",
   "extensions": {
     "colorMeta": {
@@ -138,16 +138,46 @@
           "#d1d5dc",
           "#f3f4f6"
         ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Cobalto",
+        "canonical": "#2347b5",
+        "tonalRamp": [
+          "#0f1d4a",
+          "#162a6b",
+          "#1d388f",
+          "#2347b5",
+          "#4a69c8",
+          "#7a92d8",
+          "#b3c2ec",
+          "#e6ecfa"
+        ]
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "Cobalto Rotulador",
+        "canonical": "#cdd9f7",
+        "tonalRamp": [
+          "#2d3f73",
+          "#465b98",
+          "#6479b8",
+          "#8a9dd2",
+          "#aebfe8",
+          "#cdd9f7",
+          "#e2e9fb",
+          "#f3f6fd"
+        ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Saludo h1, una vez por página."
+        "purpose": "Saludo h1 fluido (2,5–3,5rem), una vez por página."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Títulos de sección."
+        "purpose": "Títulos de sección, en tinta."
       },
       "lead": {
         "displayName": "Lead",
@@ -159,15 +189,15 @@
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Resumen y logros de cada puesto."
+        "purpose": "Resumen (slate-strong) y logros (slate-muted, arranque en slate-strong a 500)."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Fechas, empresa/ubicación, píldoras sociales."
+        "purpose": "Fechas (cifras tabulares), empresa y ciudad, píldoras sociales."
       },
       "tag": {
         "displayName": "Tag",
-        "purpose": "Etiquetas de tecnología."
+        "purpose": "Etiquetas de tecnología, solo texto."
       }
     },
     "shadows": [],
@@ -175,96 +205,109 @@
       {
         "name": "ease-default",
         "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
-        "purpose": "Transición de hover en píldoras sociales (Tailwind por defecto)."
+        "purpose": "Transición de color en píldoras (hover y pulsado)."
       },
       {
         "name": "ping",
         "value": "ping 1s cubic-bezier(0, 0, 0.2, 1) infinite",
-        "purpose": "Halo del marcador del puesto actual; oculto con prefers-reduced-motion."
+        "purpose": "Halo cobalto del puesto actual y del «Estás aquí» de la 404; oculto con prefers-reduced-motion. Único movimiento del sitio."
       }
     ],
-    "breakpoints": []
+    "breakpoints": [
+      {
+        "name": "md",
+        "value": "768px"
+      }
+    ]
   },
   "components": [
     {
       "name": "Social Pill",
       "kind": "nav",
       "refersTo": "social-pill",
-      "description": "Enlace de salida a LinkedIn/GitHub; abre en pestaña nueva.",
+      "description": "Enlace de salida a LinkedIn/GitHub; abre en pestaña nueva. 44px de alto mínimo; foco en cobalto.",
       "html": "<a class=\"ds-social-pill\" href=\"#\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z\"/></svg>Github</a>",
-      "css": ".ds-social-pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:8px 16px;font-family:'Onest Variable',sans-serif;font-size:0.875rem;line-height:1.43;color:#000;text-decoration:none;background:rgb(0 0 0 / 0.05);border:1px solid rgb(0 0 0 / 0.1);border-radius:9999px;transition:background-color 150ms cubic-bezier(0.4,0,0.2,1);}.ds-social-pill:hover{background:rgb(0 0 0 / 0.1);}.ds-social-pill:focus-visible{outline:2px solid #101828;outline-offset:2px;}"
+      "css": ".ds-social-pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;font-family:'Onest Variable',sans-serif;font-size:0.875rem;line-height:1.43;color:#000;text-decoration:none;background:rgb(0 0 0 / 0.05);border:1px solid rgb(0 0 0 / 0.1);border-radius:9999px;transition:background-color 150ms cubic-bezier(0.4,0,0.2,1);}.ds-social-pill:hover{background:rgb(0 0 0 / 0.1);}.ds-social-pill:active{background:rgb(0 0 0 / 0.15);}.ds-social-pill:focus-visible{outline:2px solid var(--color-accent,#2347b5);outline-offset:2px;}"
     },
     {
       "name": "Tech Tag",
       "kind": "chip",
       "refersTo": "tech-tag",
-      "description": "Etiqueta estática de tecnología con su logo a color.",
-      "html": "<span class=\"ds-tech-tag\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect width=\"24\" height=\"24\" rx=\"2\" fill=\"#3178c6\"/><text x=\"12\" y=\"17\" font-size=\"10\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#fff\" font-family=\"sans-serif\">TS</text></svg>TypeScript</span>",
-      "css": ".ds-tech-tag{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;margin:0 8px 8px 0;font-family:'Onest Variable',sans-serif;font-size:0.75rem;line-height:1.33;font-weight:600;color:#4a5565;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:9999px;}"
+      "description": "Etiqueta estática de tecnología, solo texto. Las que aparecen en varios puestos van primero en el mismo orden.",
+      "html": "<ul class=\"ds-tags\"><li class=\"ds-tech-tag\">Angular</li><li class=\"ds-tech-tag\">TypeScript</li><li class=\"ds-tech-tag\">RxJS</li></ul>",
+      "css": ".ds-tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0;}.ds-tech-tag{padding:4px 10px;font-family:'Onest Variable',sans-serif;font-size:0.75rem;line-height:1.33;font-weight:600;color:#4a5565;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:9999px;}"
     },
     {
-      "name": "Experience Timeline Entry",
+      "name": "Experience Case File",
       "kind": "custom",
       "refersTo": "timeline-dot",
-      "description": "Entrada de la línea de tiempo; el puesto actual lleva halo pulsante.",
-      "html": "<ol class=\"ds-timeline\"><li class=\"ds-timeline-item\"><span class=\"ds-timeline-dot ds-current\"></span><time class=\"ds-timeline-date\">Abril 2022 - Actualmente</time><h3 class=\"ds-timeline-title\">Analista Programador Angular</h3><p class=\"ds-timeline-org\">Grupo Oesía, Zaragoza</p><p class=\"ds-timeline-body\">Lidero el desarrollo frontend en Angular 20+ para proyectos de administración pública.</p></li></ol>",
-      "css": ".ds-timeline{position:relative;list-style:none;margin:0;padding:0;border-inline-start:1px solid #99a1af;font-family:'Onest Variable',sans-serif;}.ds-timeline-item{position:relative;margin:0 0 40px 16px;}.ds-timeline-dot{position:absolute;inset-inline-start:-22.5px;top:0.65rem;width:12px;height:12px;border-radius:9999px;background:#364153;border:1px solid #101828;}.ds-current::after{content:'';position:absolute;inset:-1px;border-radius:9999px;background:#364153;opacity:.75;animation:ds-ping 1s cubic-bezier(0,0,0.2,1) infinite;}@keyframes ds-ping{75%,100%{transform:scale(2);opacity:0}}@media (prefers-reduced-motion:reduce){.ds-current::after{display:none}}.ds-timeline-date{display:block;font-size:0.875rem;line-height:1;color:#6a7282;}.ds-timeline-title{margin:8px 0 0;font-size:1.125rem;font-weight:600;color:#000;}.ds-timeline-org{margin:0;font-size:0.875rem;color:#4a5565;}.ds-timeline-body{margin:8px 0 16px;max-width:56ch;font-size:1rem;line-height:1.5;color:#364153;text-wrap:pretty;}"
+      "description": "Entrada de la línea de tiempo como ficha: rail con fechas y empresa (sticky), contenido con cargo, resumen con frase de liderazgo resaltada y logros con arranque marcado. El puesto actual va en cobalto con halo.",
+      "html": "<ol class=\"ds-cf\"><li class=\"ds-cf-item\"><div class=\"ds-cf-rail\"><p class=\"ds-cf-dates\">Abril 2022 –<br><span class=\"ds-cf-now\">Actualmente</span></p><p class=\"ds-cf-org\"><b>Grupo Oesía</b><br>Zaragoza</p></div><div class=\"ds-cf-body\"><span class=\"ds-cf-dot ds-cf-current\"></span><h3 class=\"ds-cf-title\">Analista Programador Angular</h3><p class=\"ds-cf-summary\"><strong class=\"ds-cf-mark\">Lidero el desarrollo frontend en Angular 20+</strong> para proyectos de administración pública.</p><ul class=\"ds-cf-bullets\"><li><span class=\"ds-cf-lead\">Establecí el proceso de revisión técnica de código</span>, elevando la calidad del código del equipo.</li></ul></div></li></ol><span class=\"ds-cf-origin\"></span>",
+      "css": ".ds-cf{list-style:none;margin:0;padding:0;font-family:'Onest Variable',sans-serif;}.ds-cf-item{display:grid;grid-template-columns:10.5rem 1fr;column-gap:2rem;}.ds-cf-rail{position:sticky;top:2rem;align-self:start;padding:4px 0 48px;font-size:0.875rem;line-height:1.375;}.ds-cf-dates{margin:0;color:#6a7282;font-variant-numeric:tabular-nums;}.ds-cf-now{font-weight:600;color:var(--color-accent,#2347b5);}.ds-cf-org{margin:12px 0 0;color:#4a5565;}.ds-cf-org b{font-weight:600;color:#364153;}.ds-cf-body{position:relative;border-inline-start:1px solid #99a1af;padding:0 0 48px 24px;}.ds-cf-dot{position:absolute;inset-inline-start:-6.5px;top:8px;width:12px;height:12px;border-radius:9999px;background:#364153;border:1px solid #101828;}.ds-cf-current{background:var(--color-accent,#2347b5);border-color:var(--color-accent,#2347b5);}.ds-cf-current::after{content:'';position:absolute;inset:-1px;border-radius:9999px;background:var(--color-accent,#2347b5);opacity:.6;animation:ds-ping 1s cubic-bezier(0,0,0.2,1) infinite;}@keyframes ds-ping{75%,100%{transform:scale(2);opacity:0}}@media (prefers-reduced-motion:reduce){.ds-cf-current::after{display:none}}.ds-cf-title{margin:0;font-size:1.125rem;line-height:1.75rem;font-weight:600;color:#000;}.ds-cf-summary{margin:8px 0 0;max-width:56ch;font-size:1rem;line-height:1.5;color:#364153;}.ds-cf-mark{font-weight:600;color:#000;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(transparent 40%,var(--color-accent-soft,#cdd9f7) 40%,var(--color-accent-soft,#cdd9f7) 92%,transparent 92%);}.ds-cf-bullets{margin:8px 0 0;padding-inline-start:20px;max-width:56ch;font-size:1rem;line-height:1.5;color:#6a7282;}.ds-cf-bullets li::marker{color:#99a1af;}.ds-cf-lead{font-weight:500;color:#364153;}.ds-cf-origin{display:block;width:12px;height:12px;margin-inline-start:calc(12.5rem - 5.5px);border-radius:9999px;border:2px solid #99a1af;background:#fff;box-sizing:border-box;}"
     },
     {
       "name": "Section Heading",
       "kind": "custom",
       "refersTo": "headline",
-      "description": "Título de sección (p. ej. Experiencia).",
+      "description": "Título de sección (p. ej. Experiencia), en la misma tinta que el h1.",
       "html": "<h2 class=\"ds-section-heading\">Experiencia</h2>",
-      "css": ".ds-section-heading{margin:40px 0 20px;font-family:'Onest Variable',sans-serif;font-size:1.5rem;line-height:1.33;font-weight:700;color:#101828;}"
+      "css": ".ds-section-heading{margin:40px 0 20px;font-family:'Onest Variable',sans-serif;font-size:1.5rem;line-height:1.33;font-weight:700;color:#000;text-wrap:balance;}"
+    },
+    {
+      "name": "Display Greeting",
+      "kind": "custom",
+      "refersTo": "display",
+      "description": "Saludo h1 fluido, una vez por página.",
+      "html": "<h1 class=\"ds-display\">Hola, soy Diego Berges.</h1>",
+      "css": ".ds-display{margin:0;font-family:'Onest Variable',sans-serif;font-size:clamp(2.5rem,1.6rem + 3.6vw,3.5rem);line-height:1.05;letter-spacing:-0.02em;font-weight:700;color:#000;text-wrap:balance;}"
     }
   ],
   "narrative": {
     "northStar": "El Expediente Limpio",
-    "overview": "Un CV bien maquetado sobre papel blanco: el contenido es el diseño. Nombre, bio y trayectoria, dispuestos con orden y sin ornamento. La jerarquía la marcan el peso tipográfico y los valores de gris, no el color, las ilustraciones ni los contenedores. Una columna estrecha y centrada que se lee de arriba abajo, con la línea de tiempo de experiencia como columna vertebral.\n\nLa base es deliberadamente monocroma: blanco, negro y una escala de grises fríos. El único color presente hoy lo aportan los logos oficiales de cada tecnología dentro de las etiquetas. El sistema deja sitio para un único acento de marca en el futuro, aún sin definir; hasta que se elija, nada añade color propio.\n\nLa densidad es moderada: texto generoso (base 1.25rem, interlineado 1.6) y espacio amplio entre entradas de experiencia, para que cada puesto se escanee como un bloque.",
+    "overview": "The site reads like a well-typeset CV on a white page. The content is the design: name, bio and career history, laid out with order and no ornament. Hierarchy comes from type weight and grey values, not from colour, illustrations or containers. The page is a single narrow column centred on screen, read top to bottom, with the experience timeline as its spine.\n\nThe base is deliberately monochrome: white, black and a cool grey scale. The one brand colour is **cobalt** (`#2347b5`), and it marks only the present and the interaction layer: the current role, the leadership phrase in each role summary, focus rings and text selection. Technology tags are text-only, so cobalt is the only colour on the page.\n\nDensity is moderate. Text is generous (the base size is 1.25rem with line height 1.6) and the space between career entries is wide, so each role can be scanned as its own block.",
     "keyCharacteristics": [
-      "Papel blanco, escala monocroma de grises fríos, sin acento todavía.",
-      "Una sola sans-serif variable (Onest) en toda la jerarquía.",
-      "Columna única centrada de 800px con margen lateral de 1rem en pantallas estrechas.",
-      "Línea de tiempo vertical con marcadores circulares; el puesto actual late.",
-      "Píldoras completamente redondeadas (9999px) para enlaces sociales y etiquetas.",
-      "Plano: sin sombras, sin tarjetas, sin capas."
+      "A white page with a monochrome cool-grey scale and a single cobalt accent used sparingly.",
+      "A single variable sans-serif (Onest) at every level.",
+      "An 800px centred column with a 1rem side gutter on narrow screens.",
+      "A vertical timeline: a thin line, round markers, and a pulsing marker on the current role.",
+      "Fully rounded pills (9999px) for social links and technology tags.",
+      "Flat: no shadows, no cards, no layered surfaces."
     ],
     "rules": [
       {
         "name": "The One Accent Rule",
-        "body": "El sistema admitirá un único color de marca en el futuro, y solo uno. Mientras no esté definido, ningún elemento añade color propio; los logos de tecnología son la única excepción, porque su color pertenece a la marca que representan, no al sitio.",
+        "body": "Cobalt is the only brand colour, and it has exactly these roles:\n\n- the current-role marker and its halo, and the \"Actualmente\" label (600, cobalt text, 7.9:1 on paper);\n- the highlighter behind the leadership phrase of each role summary (accent-soft, `#cdd9f7`, a band from 40% to 92% of the line box under ink text at 600, so it reads as a marker pen, not as a link underline). One phrase per role, always the leadership one;\n- `:focus-visible` outlines on every link and pill;\n- the text-selection background (white text on cobalt);\n- the pulsing \"Estás aquí\" marker on the 404.\n\nNothing else takes it: not headings, tags, pills at rest or decoration. If a new element seems to need colour, use weight or the grey order first. No other colour appears on the page.",
         "section": "colors"
       },
       {
         "name": "The Grey Hierarchy Rule",
-        "body": "La importancia baja en este orden: tinta, pizarra fuerte, pizarra, pizarra apagada. La pizarra tenue nunca se usa para texto. Para destacar se usa más peso o más tamaño, no un gris más oscuro.",
+        "body": "Importance drops in this order: ink, then slate-strong, then slate, then slate-muted. Slate-faint is never used for text. Never skip a step to make something stand out; to stand out, use more weight or size, not a darker grey.",
         "section": "colors"
       },
       {
         "name": "The One Family Rule",
-        "body": "Todo el texto es Onest. La jerarquía sale del tamaño y del peso (400 / 600 / 700), nunca de una segunda familia.",
+        "body": "All text uses Onest. Hierarchy comes from size and weight (400, 600 and 700, plus 500 only for the opening phrase of each achievement bullet), never from a second family.",
         "section": "typography"
       },
       {
         "name": "The Flat Page Rule",
-        "body": "Nada flota. Si un elemento necesita separarse, usa espacio o un borde de 1px, nunca una sombra.",
+        "body": "Nothing floats. If an element needs to separate itself, use space or a 1px border, never a shadow.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do mantener la columna de 800px con su tope max-w-[calc(100%-2rem)]; sin él, el móvil pierde los márgenes.",
-      "Do construir jerarquía con peso (400/600/700) y el orden de grises tinta → pizarra fuerte → pizarra → pizarra apagada.",
-      "Do usar la píldora completa (9999px) para cualquier nuevo elemento de enlace o etiqueta.",
-      "Do limitar el movimiento al marcador del puesto actual y respetar prefers-reduced-motion.",
-      "Do introducir un único acento de marca, y solo uno, cuando se defina; usarlo con moderación."
+      "Do keep the 800px column with its `max-w-[calc(100%-2rem)]` cap. Without it, mobile loses its gutters.",
+      "Do build hierarchy with weight (400, 600 and 700; 500 only for bullet openings) and the grey order ink, then slate-strong, then slate, then slate-muted.",
+      "Do use the full pill (9999px) for any new link or label element.",
+      "Do keep motion limited to the current-role marker and hide it under `prefers-reduced-motion`.",
+      "Do keep cobalt to the roles the One Accent Rule lists, and nowhere else."
     ],
     "donts": [
-      "Don't añadir sombras, tarjetas ni superficies con capas: la página es plana.",
-      "Don't introducir una segunda tipografía ni usar Inter (el defecto de Flowbite).",
-      "Don't añadir color decorativo antes de definir el acento; solo los logos de tecnología llevan color.",
-      "Don't usar componentes azules de Flowbite (como el Badge sin uso) como si fueran parte del sistema.",
-      "Don't usar pizarra tenue para texto: su contraste sobre blanco es 2,6:1; queda reservada a la línea de tiempo y los marcadores de viñeta."
+      "Don't add shadows, cards or layered surfaces. The page is flat.",
+      "Don't add a second typeface or use Inter (the Flowbite default).",
+      "Don't add decorative colour, a second accent or brand logos to the tags. Only cobalt, in its listed roles, carries colour.",
+      "Don't drop in stock Flowbite components with their default blue styling as if they belonged to the system.",
+      "Don't use slate-faint for text. Its contrast against white is 2.6:1; it is reserved for the timeline line and bullet markers."
     ]
   }
 }

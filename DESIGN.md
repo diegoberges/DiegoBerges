@@ -72,7 +72,7 @@ components:
     textColor: "{colors.slate}"
     typography: "{typography.tag}"
     rounded: "{rounded.full}"
-    padding: "4px 8px"
+    padding: "4px 10px"
   timeline-dot:
     backgroundColor: "{colors.slate-strong}"
     rounded: "{rounded.full}"
@@ -137,7 +137,7 @@ Nothing else takes it: not headings, tags, pills at rest or decoration. If a new
 **Display Font:** Onest Variable (with sans-serif)
 **Body Font:** Onest Variable (with sans-serif)
 
-**Character:** A single humanist geometric sans-serif, self-hosted through `@fontsource-variable/onest`. It is clear and approachable. It gives the page the direct, friendly tone of "Hola, soy Diego Berges." without falling into the generic system-font look.
+**Character:** A single humanist geometric sans-serif, self-hosted through the Fontsource npm package for Onest Variable (imported in `src/layouts/Layout.astro`). It is clear and approachable. It gives the page the direct, friendly tone of "Hola, soy Diego Berges." without falling into the generic system-font look.
 
 Onest is declared on `html` and overrides the default Flowbite stack (Inter), which is never used.
 
@@ -237,5 +237,5 @@ The marker for past roles is a 12px circle in slate-strong with an ink-heading b
 - **Don't** add shadows, cards or layered surfaces. The page is flat.
 - **Don't** add a second typeface or use Inter (the Flowbite default).
 - **Don't** add decorative colour, a second accent or brand logos to the tags. Only cobalt, in its listed roles, carries colour.
-- **Don't** use blue Flowbite components (such as the unused `Badge`) as if they belonged to the system.
+- **Don't** drop in stock Flowbite components with their default blue styling as if they belonged to the system.
 - **Don't** use slate-faint for text. Its contrast against white is 2.6:1; it is reserved for the timeline line and bullet markers.
