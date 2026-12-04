@@ -2,10 +2,8 @@
   <style>
     .file { font: 700 22px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #101828; letter-spacing: -0.02em; }
     .ext { fill: #2347b5; }
-    .meta { font: 400 13px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #57606a; }
     .rule { stroke: #d0d7de; stroke-width: 1; }
   </style>
   <text class="file" x="0" y="26">diegoberges<tspan class="ext">.ts</tspan></text>
-  <text class="meta" x="840" y="25" text-anchor="end">15+ years · Zaragoza, ES</text>
   <line class="rule" x1="0" y1="44.5" x2="840" y2="44.5" />
 </svg>

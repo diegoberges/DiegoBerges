@@ -41,19 +41,5 @@ class Focus extends FrontendLead {
 ```
 
 <p>
-  <a href="https://www.diegoberges.com">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/btn-portfolio-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./.github/assets/btn-portfolio-light.svg" />
-      <img alt="diegoberges.com" src="./.github/assets/btn-portfolio-light.svg" height="32" />
-    </picture>
-  </a>
-  &nbsp;
-  <a href="https://www.linkedin.com/in/diegoberges/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/btn-linkedin-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./.github/assets/btn-linkedin-light.svg" />
-      <img alt="linkedin/diegoberges" src="./.github/assets/btn-linkedin-light.svg" height="32" />
-    </picture>
-  </a>
+  <a href="https://www.diegoberges.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./.github/assets/btn-portfolio-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./.github/assets/btn-portfolio-light.svg" /><img alt="diegoberges.com" src="./.github/assets/btn-portfolio-light.svg" height="32" /></picture></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/in/diegoberges/"><picture><source media="(prefers-color-scheme: dark)" srcset="./.github/assets/btn-linkedin-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./.github/assets/btn-linkedin-light.svg" /><img alt="linkedin/diegoberges" src="./.github/assets/btn-linkedin-light.svg" height="32" /></picture></a>
 </p>
