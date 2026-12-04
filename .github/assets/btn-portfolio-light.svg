@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 166 32" width="166" height="32" role="img" aria-label="diegoberges.com">
+  <style>
+    .box { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1; }
+    .label { font: 500 12.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #101828; }
+    .arrow { fill: none; stroke: #2347b5; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect class="box" x="0.5" y="0.5" width="165" height="31" rx="6" />
+  <text class="label" x="14" y="20">diegoberges.com</text>
+  <path class="arrow" d="M144 19.5L151 12.5M145.5 12.5H151V18" />
+</svg>
