@@ -1,21 +1,33 @@
-## Hello World <img src="https://raw.githubusercontent.com/parth-27/parth-27/master/Hi.gif" width="30px">, I'm [Diego](https://github.com/diegoberges) !!
+## Hello World <img src="https://raw.githubusercontent.com/parth-27/parth-27/master/Hi.gif" width="30px">, I'm [Diego](https://www.diegoberges.com)
 
-```js
-import SoftwareDeveloper from "diegoberges";
+```ts
+const diego = {
+  name: "Diego Berges",
+  role: "Frontend Tech Lead · Senior Angular Engineer",
+  company: "Grupo Oesía | Remote",
+  location: "Zaragoza, Spain",
+  experience: "15+ years",
 
-class Bio extends SoftwareDeveloper {
-  name = "Diego Berges";
-  title = "Frontend Engineer";
-  company = "Grupo Oesia | Remote";
-  location = "Zaragoza, Spain";
-}
+  focus: [
+    "Frontend architecture & team coordination",
+    "Modern Angular migrations (Signals, Standalone, Zoneless)",
+    "Performance optimization & PR code reviews",
+  ],
 
-class Skills extends SoftwareDeveloper {
-  frameworks = ["Angular", "Tailwind", "Slim", "MaterialDesign"];
-  languages = ["Typescript", "JavaScript", "PHP", "HTML", "C#"];
-  databases = ["SQL", "Oracle", "Postgre", "MySQL", "MongoDB", "Firebase"];
-}
+  stack: {
+    frontend: [
+      "Angular",
+      "TypeScript",
+      "RxJS",
+      "Tailwind CSS",
+      "SCSS",
+      "Astro",
+    ],
+    backend: [".NET Core", "REST APIs"],
+    databases: ["Oracle", "MySQL", "SQL"],
+  },
+} as const;
 ```
 
-[<img src="https://img.shields.io/badge/linkedin-%230077B5.svg?&style=for-the-badge&logo=linkedin&logoColor=white">](https://www.linkedin.com/in/diegoberges/)
-[<img src="https://img.shields.io/badge/Portfolio-%23E4405F.svg?&style=for-the-badge">](https://www.diegoberges.com)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/diegoberges/)
+[![Portfolio](https://img.shields.io/badge/diegoberges.com-111827?style=for-the-badge&logo=astro&logoColor=white)](https://www.diegoberges.com)
