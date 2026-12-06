@@ -1,6 +1,7 @@
 ---
 import "@fontsource-variable/onest";
 import Analytics from "@vercel/analytics/astro";
+import SpeedInsights from "@vercel/speed-insights/astro";
 import "../styles/global.css";
 
 interface Props {
@@ -59,6 +60,7 @@ const ogImage = new URL("/og.png", Astro.site);
       <slot />
     </main>
     <Analytics />
+    <SpeedInsights />
   </body>
 </html>
 <style is:global>
