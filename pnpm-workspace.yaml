@@ -3,3 +3,5 @@ allowBuilds:
 minimumReleaseAgeExclude:
   - eslint@10.7.0
 trustLockfile: true
+overrides:
+  css-what: ^8.1.0
