@@ -1,0 +1,22 @@
+---
+interface Props {
+  href: string;
+  /** "icon" stands alone beside its icon; "inline" sits inside a sentence. */
+  variant?: "icon" | "inline";
+}
+
+const { href, variant = "icon" } = Astro.props;
+---
+
+<a
+  href={href}
+  target="_blank"
+  rel="noopener noreferrer"
+  class:list={[
+    "font-semibold underline-offset-[5px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent",
+    variant === "icon" &&
+      "inline-flex min-h-11 items-center gap-x-2.5 text-lg hover:underline active:opacity-70",
+    variant === "inline" &&
+      "underline decoration-gray-400 decoration-1 transition-colors hover:decoration-black active:opacity-70",
+  ]}><slot /><span class="sr-only"> (se abre en una pestaña nueva)</span></a
+>

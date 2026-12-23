@@ -59,13 +59,16 @@ spacing:
   lg: "20px"
   xl: "40px"
 components:
-  social-pill:
+  social-link:
+    textColor: "{colors.ink}"
+    typography: "{typography.title}"
+  home-pill:
     backgroundColor: "rgb(0 0 0 / 0.05)"
     textColor: "{colors.ink}"
     typography: "{typography.label}"
     rounded: "{rounded.full}"
     padding: "8px 16px"
-  social-pill-hover:
+  home-pill-hover:
     backgroundColor: "rgb(0 0 0 / 0.10)"
   tech-tag:
     backgroundColor: "{colors.mist}"
@@ -97,7 +100,7 @@ Density is moderate. Text is generous (the base size is 1.25rem with line height
 - A single variable sans-serif (Onest) at every level.
 - An 800px centred column with a 1rem side gutter on narrow screens.
 - A vertical timeline: a thin line, round markers, and a pulsing marker on the current role.
-- Fully rounded pills (9999px) for social links and technology tags.
+- Fully rounded pills (9999px) for technology tags and the 404's home button.
 - Flat: no shadows, no cards, no layered surfaces.
 
 ## Colors
@@ -107,7 +110,7 @@ A neutral palette with a slight blue tint (Tailwind 4's cool `gray` scale) on pu
 ### Neutral
 
 - **Papel** (paper): the background of the whole page. It is the only surface; no layer sits above it.
-- **Tinta** (ink): the main text, covering the h1, section headings, role titles and the base text of social pills. The bio uses the same ink at 80% opacity.
+- **Tinta** (ink): the main text, covering the h1, section headings, role titles and the social links. The bio uses the same ink at 80% opacity.
 - **Tinta de Titular** (ink-heading): no longer used for text; section headings now share ink with the h1 so the page has a single black. It survives only as the border of the timeline markers.
 - **Pizarra Fuerte** (slate-strong): the summary sentence of each role, the second reading level after the title. It also fills the timeline markers, whose border is ink-heading.
 - **Pizarra** (slate): the company and location under each role, and the text of technology tags.
@@ -116,7 +119,7 @@ A neutral palette with a slight blue tint (Tailwind 4's cool `gray` scale) on pu
 - **Bruma Borde** (mist-border): the outline of technology tags.
 - **Bruma** (mist): the background of technology tags.
 
-Social pills do not use tokens from the scale. They use black with alpha: a 5% fill, rising to 10% on hover, and a 10% border.
+The 404's home pill does not use tokens from the scale. It uses black with alpha: a 5% fill, rising to 10% on hover, and a 10% border.
 
 ### Named Rules
 
@@ -148,7 +151,7 @@ Onest is declared on `html` and overrides the default Flowbite stack (Inter), wh
 - **Lead** (400, 1.25rem, line height 1.6): the base size of `<main>` and the bio under the greeting (at 80% opacity, capped at 48ch, about 64 characters, with `text-wrap: pretty`).
 - **Title** (600, 1.125rem): the role name in each timeline entry.
 - **Body** (400, 1rem): the role summary (slate-strong) and achievement bullets (slate-muted), with `text-wrap: pretty`. Capped at `56ch`, about 75 characters of Onest text, because `ch` measures the wide zero.
-- **Label** (400, 0.875rem): dates (with tabular numerals), company and location, and the social pills.
+- **Label** (400, 0.875rem): dates (with tabular numerals), company and location, and the 404's home pill.
 - **Tag** (600, 0.75rem): the technology tags.
 
 ### Named Rules
@@ -173,24 +176,27 @@ Completely flat. There are no shadows and no layered surfaces; every element sit
 
 ## Shapes
 
-There are two forms: the pill and the circle. Every interactive or labelling element is fully rounded (9999px), and the timeline markers are 12px circles. There are no cards or containers with partial corner radii. Borders are always 1px.
+There are two forms: the pill and the circle. Buttons and labels are fully rounded (9999px), text links have no container, and the timeline markers are 12px circles. There are no cards or containers with partial corner radii. Borders are always 1px.
 
 ## Components
 
-### Social Pills (Navigation)
+### Social Links (Navigation)
 
-These are the page's only exits, to LinkedIn and GitHub. They are discreet and tactile.
+These are the page's only exits, to LinkedIn and GitHub. They replaced a pair of grey pills that looked too much like the technology tags. They have two forms, and the home uses each once, so the same block never repeats:
 
-- **Shape:** a full pill (9999px).
-- **Color:** a 5% black fill, a 10% black border and ink text, with a 20px brand icon on the left.
-- **Spacing:** 8px vertical by 16px horizontal with a 44px minimum height (touch target), an 8px gap between icon and text and 8px between pills.
-- **Hover / active:** the fill rises to 10% black on hover and 15% while pressed, with Tailwind's default colour transition (150ms).
-- **Focus:** a 2px cobalt outline offset by 2px on `:focus-visible`.
-- **Behavior:** they open in a new tab (`target="_blank"`, `rel="noopener noreferrer"`).
+- **Icon form** (under the bio, and on the 404): a 20px brand icon and the name in ink at 600, 1.125rem, with no fill or border. 10px between icon and name, 28px between links, 44px minimum height (touch target). Underlined on hover.
+- **Inline form** (the closing "¿Hablamos?" section, so a visitor who has read the timeline does not have to scroll back): the links sit inside a Lead sentence in first person, in ink at 600 with a 1px slate-faint underline offset by 5px that turns black on hover.
+- **Active:** 70% opacity while pressed.
+- **Focus:** a 2px cobalt outline offset by 4px on `:focus-visible`.
+- **Behavior:** they open in a new tab (`target="_blank"`, `rel="noopener noreferrer"`), announced to screen readers.
+
+### Home Pill (404)
+
+The only pill-shaped control: "Volver al inicio" (Label at 600, no icon), with a 5% black fill, a 10% black border, 8px by 16px padding and a 44px minimum height. The fill rises to 10% on hover and 15% while pressed.
 
 ### Not-found Page (404)
 
-Centred vertically in the viewport. A large decorative "404" in ink (700, `clamp(6rem, 24vw, 11rem)`, tracking -0.04em, hidden from assistive tech), then the h1 at 1.875rem/700 ("Esta página no existe."; the numeral already carries the display role) and one Lead line in first person. Below, a two-step timeline borrowed from the experience component: "Estás aquí" with the requested path (filled in client-side) on a hollow pulsing cobalt marker, a dashed slate-faint line, and "Inicio" with "diegoberges.com" as plain slate text at 400 (data, not a destination) on a solid marker (the "Volver al inicio" pill is the single way home, so the page has no duplicate link). It ends on one row of pills: "Volver al inicio" (Label at 600, no icon), LinkedIn and GitHub. No error-code label above the heading, no illustration.
+Centred vertically in the viewport. A large decorative "404" in ink (700, `clamp(6rem, 24vw, 11rem)`, tracking -0.04em, hidden from assistive tech), then the h1 at 1.875rem/700 ("Esta página no existe."; the numeral already carries the display role) and one Lead line in first person. Below, a two-step timeline borrowed from the experience component: "Estás aquí" with the requested path (filled in client-side) on a hollow pulsing cobalt marker, a dashed slate-faint line, and "Inicio" with "diegoberges.com" as plain slate text at 400 (data, not a destination) on a solid marker (the "Volver al inicio" pill is the single way home, so the page has no duplicate link). It ends on one row: the "Volver al inicio" pill, then the LinkedIn and GitHub links in their icon form. No error-code label above the heading, no illustration.
 
 ### Favicon
 
@@ -224,7 +230,7 @@ Below 768px the rail stacks on top and the line moves to the entry's left edge: 
 
 The emphasis is data, not markup: `description.highlight` in `Experience.astro` must be an exact substring of `summary`, and each bullet's `lead` must be an exact prefix of its `text`. The build fails with a named error if either does not match, so an edit cannot silently drop the emphasis.
 
-The timeline ends on an **origin marker**: a hollow 12px circle with a 2px slate-faint border, 48px below the last role, centred on the line. It closes the page where the career starts and echoes the hollow "Estás aquí" marker of the 404.
+The timeline ends on an **origin marker**: a hollow 12px circle with a 2px slate-faint border, 48px below the last role, centred on the line. It closes the timeline where the career starts and echoes the hollow "Estás aquí" marker of the 404.
 
 The marker for past roles is a 12px circle in slate-strong with an ink-heading border. The **current role** marker is cobalt, with an `animate-ping` halo at 60% opacity that pulses continuously (a deliberate choice: a living marker for the present), hidden under `prefers-reduced-motion`. It is the only movement on the page.
 
@@ -234,7 +240,7 @@ The marker for past roles is a 12px circle in slate-strong with an ink-heading b
 
 - **Do** keep the 800px column with its `max-w-[calc(100%-2rem)]` cap. Without it, mobile loses its gutters.
 - **Do** build hierarchy with weight (400, 600 and 700; 500 only for bullet openings) and the grey order ink, then slate-strong, then slate, then slate-muted.
-- **Do** use the full pill (9999px) for any new link or label element.
+- **Do** use the full pill (9999px) for any new button or label; links are plain ink text.
 - **Do** keep motion limited to the current-role marker and hide it under `prefers-reduced-motion`.
 - **Do** keep cobalt to the roles the One Accent Rule lists, and nowhere else.
 

@@ -1,0 +1,12 @@
+---
+import { SOCIAL } from "../data/social";
+import SocialLink from "./shared/SocialLink.astro";
+---
+
+<p class="max-w-[48ch] pb-10 text-pretty">
+  <SocialLink href={SOCIAL.linkedin} variant="inline"
+    >Escríbeme por LinkedIn</SocialLink
+  > o pásate por <SocialLink href={SOCIAL.github} variant="inline"
+    >mi GitHub</SocialLink
+  >.
+</p>
