@@ -1,7 +1,8 @@
 ---
+import { SOCIAL } from "../data/social";
 import Github from "./icons/Github.astro";
 import LinkedIn from "./icons/LinkedIn.astro";
-import SocialPill from "./shared/SocialPill.astro";
+import SocialLink from "./shared/SocialLink.astro";
 
 interface Props {
   class?: string;
@@ -12,13 +13,13 @@ const { class: className } = Astro.props;
 
 <nav
   aria-label="Redes sociales"
-  class:list={["flex flex-wrap gap-2", className]}
+  class:list={["flex flex-wrap gap-x-7", className]}
 >
-  <SocialPill href="https://www.linkedin.com/in/diegoberges/">
-    <LinkedIn class="size-5" aria-hidden="true" /> LinkedIn
-  </SocialPill>
+  <SocialLink href={SOCIAL.linkedin}>
+    <LinkedIn class="size-5" aria-hidden="true" />LinkedIn
+  </SocialLink>
 
-  <SocialPill href="https://github.com/diegoberges">
-    <Github class="size-5" aria-hidden="true" /> GitHub
-  </SocialPill>
+  <SocialLink href={SOCIAL.github}>
+    <Github class="size-5" aria-hidden="true" />GitHub
+  </SocialLink>
 </nav>
