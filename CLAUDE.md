@@ -25,11 +25,7 @@ Personal portfolio site for Diego Berges, served at diegoberges.com. Built with 
 - **Layout**: `src/layouts/Layout.astro` defines the shared HTML shell (meta tags incl. canonical, Open Graph and Twitter card pointing at `public/og.png` (1200×630), a `noindex` prop, favicons (`public/favicon.svg` with a dark-mode variant, `favicon.ico`, `apple-touch-icon.png`), font loading) and wraps page content via `<slot />`. The `<main>` element is capped at an 800px-wide centered column (`w-[800px] max-w-[calc(100%-2rem)] mx-auto`) so content has side margins/gutters on narrower viewports — this is easy to accidentally drop when touching the layout.
 - **Shared components**: `src/components/shared/` holds small reusable pieces (`SectionContainer`, `SocialPill`); `src/components/icons/` holds inline SVG icon components (GitHub, LinkedIn); technology tags are text-only by design.
 - **Fonts**: self-hosted via `@fontsource-variable/onest`, imported directly in `Layout.astro`. A `declare module "@fontsource-variable/onest"` ambient declaration in `src/env.d.ts` is required because the package ships no types (CSS-only), which `astro check` otherwise flags.
-- **TypeScript**: extends `astro/tsconfigs/strict` (`tsconfig.json`), with `old` excluded (see below).
-
-## The `old/` directory
-
-`old/` (gitignored, not tracked) holds the previous version of the site — the Astro 4 / Tailwind 3 / Bun stack and its components (`Presentation`, `Experience`, etc.) — kept locally as a reference while migrating/redesigning screens onto the new stack. It's excluded from `tsconfig.json`, ESLint, and Prettier. Don't treat it as part of the working codebase.
+- **TypeScript**: extends `astro/tsconfigs/strict` (`tsconfig.json`), with `dist` excluded.
 
 ## Agent skills
 
@@ -41,6 +37,7 @@ Personal portfolio site for Diego Berges, served at diegoberges.com. Built with 
 - `accessibility` — WCAG 2.2 audits and fixes.
 - `seo` — meta tags, structured data, technical SEO.
 - `typescript-advanced-types` — generics, conditional/mapped types.
+- `vitest` — unit tests, mocking, coverage, fixtures.
 - `nodejs-backend-patterns`, `nodejs-best-practices` — installed but not currently applicable; this site has no backend/API.
 
 ## CI
@@ -49,7 +46,7 @@ Personal portfolio site for Diego Berges, served at diegoberges.com. Built with 
 
 ## Deployment (Vercel)
 
-The site is hosted on Vercel and served at `diegoberges.com` (custom domain on the Vercel project, DNS and SSL already set up). The earlier GitHub Pages deployment (`deploy.yml`, `CNAME`) has been removed.
+The site is hosted on Vercel and served at `diegoberges.com` (custom domain on the Vercel project, DNS and SSL already set up).
 
 - Vercel's GitHub integration builds a deployment on every push, but only promotes to production once the `checks` job from `ci.yml` passes (Vercel Deployment Checks, configured in the dashboard under Project Settings → Build and Deployment).
 - `astro.config.mjs` sets `site: 'https://diegoberges.com'`.
